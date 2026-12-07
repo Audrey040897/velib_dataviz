@@ -1,5 +1,5 @@
 """
-2_Meteo_et_saisons_v2.py — Page 3/3 : Météo et Saisons
+2_Meteo_et_saisons.py — Page 3/3 : Météo et Saisons
 
 Message : la météo pilote la demande. La pluie la fait chuter d'environ 40 %,
           le froid la divise, l'été et la chaleur la font monter.

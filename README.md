@@ -1,6 +1,4 @@
-# velib_dataviz
-
-# 🚲 Vélo Pulse Dataviz — README
+# 🚲 Vélo Pulse Dataviz 
 
 Tableau de bord interactif d'analyse de demande de vélos en libre-service (Washington DC, 2011-2012).
 
@@ -11,7 +9,7 @@ Tableau de bord interactif d'analyse de demande de vélos en libre-service (Wash
 ### Structure des fichiers
 
 ```
-velo-pulse-v2/
+velib_dataviz/
 ├── app.py                          # Page 1/3 — Synthèse
 ├── pages/
 │   ├── 1_Abonnes_vs_occasionnels.py  # Page 2/3 — Abonnés vs Occasionnels
@@ -19,7 +17,8 @@ velo-pulse-v2/
 ├── utils_v2.py                     # Design system & utilitaires
 ├── data_velib.csv                  # Dataset (10 887 heures)
 ├── .streamlit/config.toml          # Configuration Streamlit
-├── requirements.txt                # Dépendances Python
+├── requirements.txt                # Dépendances Python (versions figées)
+├── runtime.txt                     # Version Python pour Streamlit Cloud
 └── cadrage.md                      # Documentation projet
 ```
 
@@ -33,6 +32,7 @@ velo-pulse-v2/
 | `utils_v2.py` | Composants réutilisables + design system |
 | `data_velib.csv` | 10 887 lignes (heure, locations, météo, saison, température) |
 | `.streamlit/config.toml` | Thème + layout (widescreen, etc.) |
+| `runtime.txt` | Fixe la version Python utilisée par Streamlit Cloud |
 
 ---
 
@@ -46,8 +46,8 @@ velo-pulse-v2/
 
 1. **Cloner le repo**
    ```bash
-   git clone https://github.com/[username]/velo-pulse-dataviz.git
-   cd velo-pulse-dataviz
+   git clone https://github.com/Audrey040897/velib_dataviz.git
+   cd velib_dataviz
    ```
 
 2. **Créer un environnement virtuel** (recommandé)
@@ -63,13 +63,15 @@ velo-pulse-v2/
 
 ### Dépendances
 
+Versions figées dans `requirements.txt` (identiques à l'environnement testé, pour éviter qu'un rebuild Streamlit Cloud casse l'app avec une nouvelle version de lib) :
+
 ```
-streamlit>=1.28.0
-pandas>=1.3.0
-altair>=5.0.0
-numpy>=1.20.0
-scipy>=1.7.0
-scikit-learn>=1.0.0
+streamlit==1.64.0
+pandas==3.0.6
+altair==6.3.0
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
 ```
 
 ---
@@ -86,11 +88,12 @@ L'app s'ouvre automatiquement à `http://localhost:8501`
 
 ### En production
 
-Déployer via Streamlit Cloud:
-```bash
-streamlit deploy
-```
-*(URL production: https://velo-pulse-dataviz.streamlit.app — à créer)*
+Déployer via [Streamlit Community Cloud](https://share.streamlit.io) :
+1. Connecter le repo `Audrey040897/velib_dataviz` (branche `main`)
+2. Fichier principal : `app.py`
+3. Choisir un sous-domaine personnalisé fixe (`App URL` dans les paramètres avancés) pour garder un lien stable d'un redéploiement à l'autre
+
+*(URL production : à renseigner une fois le sous-domaine choisi)*
 
 ---
 
