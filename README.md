@@ -88,12 +88,12 @@ L'app s'ouvre automatiquement à `http://localhost:8501`
 
 ### En production
 
-Déployer via [Streamlit Community Cloud](https://share.streamlit.io) :
-1. Connecter le repo `Audrey040897/velib_dataviz` (branche `main`)
+Déployé via [Streamlit Community Cloud](https://share.streamlit.io) :
+1. Repo `Audrey040897/velib_dataviz` (branche `main`)
 2. Fichier principal : `app.py`
-3. Choisir un sous-domaine personnalisé fixe (`App URL` dans les paramètres avancés) pour garder un lien stable d'un redéploiement à l'autre
+3. Sous-domaine personnalisé fixe pour garder un lien stable d'un redéploiement à l'autre
 
-*(URL production : à renseigner une fois le sous-domaine choisi)*
+**URL production : https://velib-dataviz.streamlit.app**
 
 ---
 
